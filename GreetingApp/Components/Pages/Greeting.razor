@@ -1,0 +1,53 @@
+﻿@page "/greeting"
+@rendermode InteractiveServer
+<div class="page-wrapper">
+    <div class="card">
+        <div class="card-header">
+            <h2>Greeting App</h2>
+            <p>One-way and two-way data binding in action</p>
+        </div>
+        <div class="card-body">
+            <div class="form-group">
+                <label>Enter Your Name</label>
+                <input type="text"
+                       class="form-control"
+                       @bind="userName"
+                       @bind:event="oninput"
+                       placeholder="Type your name..." />
+                <span class="hint">Two-way binding - input and variable stay in sync instantly</span>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(userName))
+            {
+                <div class="greeting-box">
+                    <p class="greeting-text">@GreetingMessage</p>
+                    <span class="hint">One-way binding - variable drives the display only</span>
+                </div>
+            }
+            <div class="info-box">
+                <h4>🕮  How Binding Works Here</h4>
+                <div class="info-row">
+                    <span class="badge two-way">Two-Way — @@bind</span>
+                    <p>
+                        The input field uses <code>@@bind="userName"</code> with <code>@@bind:event="oninput"</code>.
+                        Every keystroke updates the <code>userName</code> variable, and any change to
+                        <code>userName</code> in code also updates the input field. Data flows both ways.
+                    </p>
+                </div>
+                <div class="info-row">
+                    <span class="badge one-way">One-Way — @@GreetingMessage</span>
+                    <p>
+                        The greeting uses <code>@@GreetingMessage</code>, a computed property that reads
+                        <code>userName</code> and builds a string. Data flows only from C# to the UI.
+                        The user cannot directly modify this value.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@code {
+    private string userName = string.Empty;
+    private string GreetingMessage =>
+        $"Hello, {userName}! Welcome to the Greeting App.";
+}
+
